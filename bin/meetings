@@ -1,0 +1,17 @@
+#!/bin/bash
+# meetings: start | stop | restart | status | update | logs | version
+set -euo pipefail
+APP="$HOME/Applications/Meetings.app"
+SUPPORT="$HOME/Library/Application Support/Meetings"
+INSTALLER="https://raw.githubusercontent.com/plantrock1/meetings-app/main/install.sh"
+
+case "${1:-}" in
+  start)   open "$APP" ;;
+  stop)    pkill -x Meetings && echo "Stopped." || echo "Not running." ;;
+  restart) pkill -x Meetings || true; while pgrep -x Meetings >/dev/null; do sleep 0.2; done; open "$APP"; echo "Restarted." ;;
+  status)  if pgrep -x Meetings >/dev/null; then echo "Running (pid $(pgrep -x Meetings))."; else echo "Not running."; fi ;;
+  update)  curl -fsSL "$INSTALLER" | bash -s -- --update ;;
+  logs)    tail -n "${2:-50}" "$SUPPORT/meetings.log" ;;
+  version) defaults read "$APP/Contents/Info" CFBundleShortVersionString ;;
+  *) echo "usage: meetings start|stop|restart|status|update|logs [n]|version"; exit 1 ;;
+esac
