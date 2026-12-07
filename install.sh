@@ -59,6 +59,5 @@ else
   say ""
   say "Meetings $version is installed. Look for the calendar icon in your menu bar."
   say "Click it, then sign in to Outlook and Zoom when it asks."
-  say "Tip: right-click the icon and choose Open at login."
 fi
 case ":$PATH:" in *":$BIN:"*) ;; *) say "(The 'meetings' command is in $BIN, which isn't on your PATH. You don't need it; the app updates itself.)";; esac
